@@ -160,7 +160,6 @@ sub set_current_kde_activity {
     system({capture_stdout => \my $dummy}, "qdbus", "org.kde.ActivityManager", "/ActivityManager/Activities", "SetCurrentActivity", $guid);
     return [500, "Can't run qdbus"] if $?;
 
-    _push_activity_stack($name);
     [200];
 }
 
